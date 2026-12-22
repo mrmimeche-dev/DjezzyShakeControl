@@ -18,4 +18,5 @@
     <string name="label_target_package">Target app package</string>
     <string name="label_floating_70">70</string>
     <string name="pill_collapsed">LOG</string>
+    <string name="label_auto_start_boot">Start overlay on boot</string>
 </resources>

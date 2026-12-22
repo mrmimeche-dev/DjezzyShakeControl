@@ -12,6 +12,7 @@ import android.os.Looper;
 import android.provider.Settings;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,6 +24,7 @@ public class MainActivity extends Activity {
     private Button btnPermission;
     private Button btnToggleService;
     private Button btnTestAlarm;
+    private CheckBox cbAutoStartBoot;
     private EditText etTriggerPath;
     private EditText etLogPath;
     private EditText etOfferKeyword;
@@ -48,6 +50,7 @@ public class MainActivity extends Activity {
         btnPermission = findViewById(R.id.btnPermission);
         btnToggleService = findViewById(R.id.btnToggleService);
         btnTestAlarm = findViewById(R.id.btnTestAlarm);
+        cbAutoStartBoot = findViewById(R.id.cbAutoStartBoot);
         etTriggerPath = findViewById(R.id.etTriggerPath);
         etLogPath = findViewById(R.id.etLogPath);
         etOfferKeyword = findViewById(R.id.etOfferKeyword);
@@ -81,6 +84,9 @@ public class MainActivity extends Activity {
 
         btnSave.setOnClickListener(v -> savePrefs(true));
 
+        cbAutoStartBoot.setOnCheckedChangeListener((buttonView, isChecked) ->
+                Prefs.setAutoStartOnBoot(this, isChecked));
+
         requestNotificationPermissionIfNeeded();
     }
 
@@ -105,6 +111,7 @@ public class MainActivity extends Activity {
         etOfferKeyword.setText(Prefs.getOfferKeyword(this));
         etDoneKeyword.setText(Prefs.getDoneKeyword(this));
         etTargetPackage.setText(Prefs.getTargetPackage(this));
+        cbAutoStartBoot.setChecked(Prefs.isAutoStartOnBoot(this));
     }
 
     private void savePrefs(boolean showToast) {
@@ -115,6 +122,7 @@ public class MainActivity extends Activity {
                 etOfferKeyword.getText().toString(),
                 etDoneKeyword.getText().toString(),
                 etTargetPackage.getText().toString());
+        Prefs.setAutoStartOnBoot(this, cbAutoStartBoot.isChecked());
         if (showToast) {
             Toast.makeText(this, "Settings saved", Toast.LENGTH_SHORT).show();
         }

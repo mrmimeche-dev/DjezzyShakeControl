@@ -11,6 +11,7 @@ public final class Prefs {
     public static final String KEY_OFFER_KEYWORD = "offer_keyword";
     public static final String KEY_DONE_KEYWORD = "done_keyword";
     public static final String KEY_TARGET_PACKAGE = "target_package";
+    public static final String KEY_AUTO_START_ON_BOOT = "auto_start_on_boot";
 
     public static final String DEFAULT_TRIGGER_PATH = "/data/local/tmp/shake_ipc/trigger70";
     public static final String DEFAULT_LOG_PATH = "/data/local/tmp/auto70.log";
@@ -47,6 +48,14 @@ public final class Prefs {
     public static String getTargetPackage(Context context) {
         String v = sp(context).getString(KEY_TARGET_PACKAGE, DEFAULT_TARGET_PACKAGE);
         return isEmpty(v) ? DEFAULT_TARGET_PACKAGE : v.trim();
+    }
+
+    public static boolean isAutoStartOnBoot(Context context) {
+        return sp(context).getBoolean(KEY_AUTO_START_ON_BOOT, true);
+    }
+
+    public static void setAutoStartOnBoot(Context context, boolean enabled) {
+        sp(context).edit().putBoolean(KEY_AUTO_START_ON_BOOT, enabled).apply();
     }
 
     public static void save(
