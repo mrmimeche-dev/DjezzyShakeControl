@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/overlayRoot"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="start"
+    android:orientation="vertical">
+
+    <!-- Translucent floating log pill above the button -->
+    <TextView
+        android:id="@+id/tvLogPill"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/bg_log_pill"
+        android:ellipsize="end"
+        android:fontFamily="monospace"
+        android:maxLines="2"
+        android:maxWidth="240dp"
+        android:minWidth="48dp"
+        android:paddingStart="9dp"
+        android:paddingEnd="9dp"
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp"
+        android:text="Waiting for log…"
+        android:textColor="#E2E8F0"
+        android:textSize="10sp" />
+
+    <!-- Draggable circular floating "70" button -->
+    <TextView
+        android:id="@+id/btnFloating70"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_fab_idle"
+        android:elevation="6dp"
+        android:gravity="center"
+        android:text="@string/label_floating_70"
+        android:textColor="#FFFFFF"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+</LinearLayout>
